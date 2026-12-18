@@ -17,6 +17,12 @@ cases/*/0/thickness*
 # Large tessellated STLs (regenerated in ~1.2 s from scripts/build_cad_freecad.py)
 cad/*.stl
 
+# Simcenter STAR-CCM+ binary simulations, logs & compiled bytecode
+*.sim
+*.sim~
+starccm/*.log
+*.class
+
 # Python & environment artifacts
 __pycache__/
 *.pyc

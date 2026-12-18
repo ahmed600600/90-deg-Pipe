@@ -59,6 +59,17 @@ Automated, 100% headless **CAD → Mesh → Solve → V&V → Visualization** be
 │   ├── run_scaling_benchmark.py      # 1 -> 16 rank parallel scaling benchmark
 │   ├── vv_analysis.py                # Pressure drop, GCI, Ito/Idelchik & Dean vortex metrics
 │   └── generate_visuals.py           # 300-DPI contour, Dean streamline, mesh & V&V plots
+├── starccm/
+│   ├── README.md                     # Simcenter STAR-CCM+ 21.02 benchmark & runner guide
+│   ├── Step01_Geometry.java          # STL/STEP import, bendBox & Fluid boundary setup
+│   ├── Step02_Mesh_Polyhedral.java   # Polyhedral + 16 prism layers (y+ < 1)
+│   ├── Step02b_Mesh_TrimmedHex.java  # Trimmed Hex + 16 prism layers (y+ < 1)
+│   ├── Step03_PhysicsAndBCs.java     # Water k-omega SST + precursor inlet profile
+│   ├── Step04_MonitorsAndSolve.java  # V&V planes, < 1e-5 stopping & CSV summary
+│   ├── Step05_PostProcess.java       # Scene PNG exports & theta=90 line probe
+│   ├── inlet_profile_starccm.csv     # Precursor radial profile for FileTable import
+│   ├── run_starccm.sh                # Linux batch runner
+│   └── run_starccm.ps1               # Windows PowerShell batch runner
 └── deliverables/
     ├── centerline_velocity_contour.png
     ├── mesh_cross_section.png
