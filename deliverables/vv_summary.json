@@ -1,0 +1,257 @@
+{
+  "cases": {
+    "ogrid_med": {
+      "label": "blockMesh O-Grid (Medium)",
+      "case_dir": "01_blockMesh_Ogrid",
+      "time_step": "701",
+      "mesh": {
+        "cells": 420224,
+        "non_orth_max_deg": 22.371791,
+        "non_orth_avg_deg": 3.4205839,
+        "max_skewness": 0.5655355,
+        "mesh_ok": true
+      },
+      "residuals_final": {
+        "iter": 701,
+        "p": 4.99727517e-06,
+        "Ux": 2.38020202e-07,
+        "Uy": 4.09014046e-07,
+        "Uz": 1.90005592e-06,
+        "k": 1.50720857e-06,
+        "omega": 9.2508206e-09
+      },
+      "yPlus": {
+        "min": 0.103431507,
+        "max": 0.756262562,
+        "avg": 0.469040024
+      },
+      "mass_flow_in_m3s": 0.00196721585,
+      "mass_flow_out_m3s": 0.00196721597,
+      "mass_balance_err_pct": 6e-06,
+      "dPs_area_Pa": 261.318,
+      "dPt_flux_Pa": 268.196,
+      "K_total_static": 0.5194,
+      "K_total_flux": 0.5331,
+      "K_bend_excess_plus_arc": 0.2259,
+      "dean": {
+        "theta45": {
+          "Usec_max_over_Ub": 0.53262,
+          "Uax_max_over_Ub": 1.28366,
+          "Uax_min_over_Ub": 0.0,
+          "Uinflow_mid_over_Ub": 0.18068,
+          "vortex_core_r_over_R": -0.4,
+          "vortex_core_z_over_R": 0.7833
+        },
+        "theta90": {
+          "Usec_max_over_Ub": 0.52526,
+          "Uax_max_over_Ub": 1.15076,
+          "Uax_min_over_Ub": -0.39536,
+          "Uinflow_mid_over_Ub": 0.38233,
+          "vortex_core_r_over_R": -0.75,
+          "vortex_core_z_over_R": 0.35
+        },
+        "out1D": {
+          "Usec_max_over_Ub": 0.48751,
+          "Uax_max_over_Ub": 1.224,
+          "Uax_min_over_Ub": 0.0,
+          "Uinflow_mid_over_Ub": 0.48751,
+          "vortex_core_r_over_R": -0.2833,
+          "vortex_core_z_over_R": 0.1
+        },
+        "out2D": {
+          "Usec_max_over_Ub": 0.36727,
+          "Uax_max_over_Ub": 1.21536,
+          "Uax_min_over_Ub": 0.0,
+          "Uinflow_mid_over_Ub": 0.36727,
+          "vortex_core_r_over_R": 0.0167,
+          "vortex_core_z_over_R": 0.1833
+        }
+      }
+    },
+    "ogrid_fine": {
+      "label": "blockMesh O-Grid (Fine)",
+      "case_dir": "01b_blockMesh_Ogrid_Fine",
+      "time_step": "2000",
+      "mesh": {
+        "cells": 1144800,
+        "non_orth_max_deg": 24.815138,
+        "non_orth_avg_deg": 3.6249767,
+        "max_skewness": 0.52636957,
+        "mesh_ok": true
+      },
+      "residuals_final": {
+        "iter": 2200,
+        "p": 4.2911279e-05,
+        "Ux": 2.71972989e-07,
+        "Uy": 1.92990716e-07,
+        "Uz": 2.00542923e-06,
+        "k": 7.761464e-07,
+        "omega": 8.51262949e-09
+      },
+      "yPlus": {
+        "min": 0.0747476075,
+        "max": 0.631787391,
+        "avg": 0.393967734
+      },
+      "mass_flow_in_m3s": 0.0019693233,
+      "mass_flow_out_m3s": 0.0019693233,
+      "mass_balance_err_pct": 0.0,
+      "dPs_area_Pa": 266.724,
+      "dPt_flux_Pa": 275.659,
+      "K_total_static": 0.5302,
+      "K_total_flux": 0.5479,
+      "K_bend_excess_plus_arc": 0.2407,
+      "dean": {
+        "theta45": {
+          "Usec_max_over_Ub": 0.5343,
+          "Uax_max_over_Ub": 1.28133,
+          "Uax_min_over_Ub": 0.0,
+          "Uinflow_mid_over_Ub": 0.18475,
+          "vortex_core_r_over_R": -0.4,
+          "vortex_core_z_over_R": 0.7833
+        },
+        "theta90": {
+          "Usec_max_over_Ub": 0.52996,
+          "Uax_max_over_Ub": 1.16937,
+          "Uax_min_over_Ub": -0.39606,
+          "Uinflow_mid_over_Ub": 0.38779,
+          "vortex_core_r_over_R": -0.7333,
+          "vortex_core_z_over_R": 0.3
+        },
+        "out1D": {
+          "Usec_max_over_Ub": 0.51675,
+          "Uax_max_over_Ub": 1.23212,
+          "Uax_min_over_Ub": 0.0,
+          "Uinflow_mid_over_Ub": 0.51416,
+          "vortex_core_r_over_R": -0.2833,
+          "vortex_core_z_over_R": 0.0833
+        },
+        "out2D": {
+          "Usec_max_over_Ub": 0.37599,
+          "Uax_max_over_Ub": 1.22179,
+          "Uax_min_over_Ub": 0.0,
+          "Uinflow_mid_over_Ub": 0.37293,
+          "vortex_core_r_over_R": -0.0833,
+          "vortex_core_z_over_R": 0.1167
+        }
+      }
+    },
+    "snappy_layers": {
+      "label": "FreeCAD + snappyHexMesh + 16 Layers",
+      "case_dir": "02_snappyHexMesh_layers",
+      "time_step": "1200",
+      "mesh": {
+        "cells": 1573108,
+        "non_orth_max_deg": 50.759731,
+        "non_orth_avg_deg": 4.2292293,
+        "max_skewness": 2.4351309,
+        "mesh_ok": true
+      },
+      "residuals_final": {
+        "iter": 1200,
+        "p": 0.000397071863,
+        "Ux": 1.52991564e-05,
+        "Uy": 2.54320343e-05,
+        "Uz": 0.000140548116,
+        "k": 9.80994415e-05,
+        "omega": 3.97281781e-08
+      },
+      "yPlus": {
+        "min": 0.0455631588,
+        "max": 0.762454134,
+        "avg": 0.509799882
+      },
+      "mass_flow_in_m3s": 0.0019685489,
+      "mass_flow_out_m3s": 0.00196854891,
+      "mass_balance_err_pct": 1e-06,
+      "dPs_area_Pa": 258.434,
+      "dPt_flux_Pa": 265.747,
+      "K_total_static": 0.5137,
+      "K_total_flux": 0.5282,
+      "K_bend_excess_plus_arc": 0.221,
+      "dean": {
+        "theta45": {
+          "Usec_max_over_Ub": 0.53676,
+          "Uax_max_over_Ub": 1.28105,
+          "Uax_min_over_Ub": 0.0,
+          "Uinflow_mid_over_Ub": 0.17896,
+          "vortex_core_r_over_R": -0.2167,
+          "vortex_core_z_over_R": 0.85
+        },
+        "theta90": {
+          "Usec_max_over_Ub": 0.50222,
+          "Uax_max_over_Ub": 1.16497,
+          "Uax_min_over_Ub": -0.25116,
+          "Uinflow_mid_over_Ub": 0.39974,
+          "vortex_core_r_over_R": -0.85,
+          "vortex_core_z_over_R": 0.1833
+        },
+        "out1D": {
+          "Usec_max_over_Ub": 0.51656,
+          "Uax_max_over_Ub": 1.2287,
+          "Uax_min_over_Ub": 0.0,
+          "Uinflow_mid_over_Ub": 0.49027,
+          "vortex_core_r_over_R": -0.8667,
+          "vortex_core_z_over_R": 0.1333
+        },
+        "out2D": {
+          "Usec_max_over_Ub": 0.35614,
+          "Uax_max_over_Ub": 1.21755,
+          "Uax_min_over_Ub": 0.0,
+          "Uinflow_mid_over_Ub": 0.31928,
+          "vortex_core_r_over_R": -0.05,
+          "vortex_core_z_over_R": 0.0833
+        }
+      }
+    }
+  },
+  "empirical": {
+    "Re": 50000.0,
+    "De": 28867.5,
+    "q_dyn_Pa": 503.1008,
+    "fD_Petukhov": 0.020958,
+    "fD_precursor_OF14": 0.020479,
+    "Ito_1960_Ksys": 0.57,
+    "Ito_1960_dP_Pa": 286.76,
+    "Idelchik_D6_1_Ksys": 0.5352,
+    "Idelchik_D6_1_dP_Pa": 269.26
+  },
+  "gci": {
+    "r21": 1.3966,
+    "order_p": 2.0,
+    "Fs": 1.25,
+    "dPs_extrapolated_Pa": 272.411,
+    "GCI_fine_dPs_pct": 2.665,
+    "dPt_extrapolated_Pa": 283.51,
+    "GCI_fine_dPt_pct": 3.56
+  },
+  "comparisons": {
+    "ogrid_med": {
+      "dPs_vs_Fine_pct": -2.03,
+      "dPs_vs_Med_pct": 0.0,
+      "dPs_vs_Idelchik_pct": -2.95,
+      "dPt_vs_Idelchik_pct": -0.4,
+      "Dean_theta45_Usec_vs_Fine_pct": -0.31,
+      "Dean_out1D_Usec_vs_Fine_pct": -5.66,
+      "Dean_theta90_inflow_vs_Fine_pct": -1.41
+    },
+    "snappy_layers": {
+      "dPs_vs_Fine_pct": -3.11,
+      "dPs_vs_Med_pct": -1.1,
+      "dPs_vs_Idelchik_pct": -4.02,
+      "dPt_vs_Idelchik_pct": -1.3,
+      "Dean_theta45_Usec_vs_Fine_pct": 0.46,
+      "Dean_out1D_Usec_vs_Fine_pct": -0.04,
+      "Dean_theta90_inflow_vs_Fine_pct": 3.08
+    },
+    "ogrid_fine": {
+      "dPs_vs_Fine_pct": 0.0,
+      "dPs_vs_Med_pct": 2.07,
+      "dPs_vs_Idelchik_pct": -0.94,
+      "dPt_vs_Idelchik_pct": 2.38,
+      "Dean_theta45_Usec_vs_Fine_pct": 0.0,
+      "Dean_out1D_Usec_vs_Fine_pct": 0.0,
+      "Dean_theta90_inflow_vs_Fine_pct": 0.0
+    }
+  }
+}

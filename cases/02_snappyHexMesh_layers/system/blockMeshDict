@@ -1,0 +1,53 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      blockMeshDict;
+}
+
+// L-shaped 3-block background mesh wrapping 90-deg pipe bend (~3.8 mm uniform base cells)
+// Domain X in [-0.015, 0.364], Y in [-0.038, 0.590], Z in [-0.038, 0.038]
+
+vertices
+(
+    (-0.015 -0.038 -0.038) // 0
+    ( 0.260 -0.038 -0.038) // 1
+    ( 0.260  0.065 -0.038) // 2
+    (-0.015  0.065 -0.038) // 3
+    (-0.015 -0.038  0.038) // 4
+    ( 0.260 -0.038  0.038) // 5
+    ( 0.260  0.065  0.038) // 6
+    (-0.015  0.065  0.038) // 7
+
+    ( 0.364 -0.038 -0.038) // 8
+    ( 0.364  0.065 -0.038) // 9
+    ( 0.364 -0.038  0.038) // 10
+    ( 0.364  0.065  0.038) // 11
+
+    ( 0.260  0.590 -0.038) // 12
+    ( 0.364  0.590 -0.038) // 13
+    ( 0.260  0.590  0.038) // 14
+    ( 0.364  0.590  0.038) // 15
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7)     (72 27 20) simpleGrading (1 1 1)
+    hex (1 8 9 2 5 10 11 6)   (27 27 20) simpleGrading (1 1 1)
+    hex (2 9 13 12 6 11 15 14) (27 138 20) simpleGrading (1 1 1)
+);
+
+edges
+(
+);
+
+defaultPatch
+{
+    name background;
+    type patch;
+}
+
+boundary
+(
+);

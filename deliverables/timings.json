@@ -1,0 +1,50 @@
+{
+  "cad_freecad_wall_sec": 1.181,
+  "ogrid_med_mesh_sec": 2.116,
+  "ogrid_fine_mesh_sec": 6.37,
+  "ogrid_med_solve_16c_sec": 232.321,
+  "ogrid_fine_solve_16c_sec": 207.707,
+  "ogrid_fine_solve_12c_sec": 3055.896,
+  "snappy_mesh_12c_sec": 48.343,
+  "snappy_solve_12c_sec": 2674.216,
+  "ogrid_fine_solve_12c_cont_sec": 831.83,
+  "ogrid_fine_solve_12c_total_sec": 3887.726,
+  "scaling_200iter": [
+    {
+      "cores": 1,
+      "hwthreads": false,
+      "wall_sec_200iter": 988.317,
+      "speedup": 1.0,
+      "efficiency_pct": 100.0
+    },
+    {
+      "cores": 4,
+      "hwthreads": false,
+      "wall_sec_200iter": 191.496,
+      "speedup": 5.161,
+      "efficiency_pct": 129.03
+    },
+    {
+      "cores": 8,
+      "hwthreads": false,
+      "wall_sec_200iter": 107.46,
+      "speedup": 9.197,
+      "efficiency_pct": 114.96
+    },
+    {
+      "cores": 12,
+      "hwthreads": false,
+      "wall_sec_200iter": 162.956,
+      "speedup": 6.065,
+      "efficiency_pct": 50.54
+    },
+    {
+      "cores": 16,
+      "hwthreads": true,
+      "wall_sec_200iter": 530.801,
+      "speedup": 1.862,
+      "efficiency_pct": 11.64
+    }
+  ],
+  "ogrid_med_solve_12c_sec": 440.192
+}

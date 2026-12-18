@@ -1,0 +1,152 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      snappyHexMeshDict;
+}
+
+#includeEtc "caseDicts/mesh/generation/snappyHexMeshDict.cfg"
+
+castellatedMesh on;
+snap            on;
+addLayers       on;
+
+geometry
+{
+    pipeBend
+    {
+        type closedTriSurface;
+        file "pipeBend.stl";
+        regions
+        {
+            inlet  { name inlet; }
+            outlet { name outlet; }
+            walls  { name walls; }
+        }
+    }
+
+    bendBox
+    {
+        type box;
+        min (0.22 -0.035 -0.035);
+        max (0.36  0.140  0.035);
+    }
+}
+
+castellatedMeshControls
+{
+    maxLocalCells 200000;
+    maxGlobalCells 2000000;
+    minRefinementCells 10;
+    maxLoadUnbalance 0.10;
+    nCellsBetweenLevels 3;
+
+    features
+    (
+        {
+            file "pipeBend.eMesh";
+            level 1;
+        }
+    );
+
+    refinementSurfaces
+    {
+        pipeBend
+        {
+            level (1 1);
+            regions
+            {
+                walls
+                {
+                    level (1 1);
+                    patchInfo { type wall; }
+                }
+                inlet
+                {
+                    level (1 1);
+                    patchInfo { type patch; }
+                }
+                outlet
+                {
+                    level (1 1);
+                    patchInfo { type patch; }
+                }
+            }
+        }
+    }
+
+    resolveFeatureAngle 30;
+    refinementRegions
+    {
+        pipeBend
+        {
+            mode    inside;
+            level   1;
+        }
+        bendBox
+        {
+            mode    inside;
+            level   2;
+        }
+    }
+
+    insidePoint (0.125 0 0);
+    allowFreeStandingZoneFaces true;
+}
+
+snapControls
+{
+    nSmoothPatch 3;
+    tolerance 2.0;
+    nSolveIter 30;
+    nRelaxIter 5;
+    nFeatureSnapIter 10;
+    implicitFeatureSnap false;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap false;
+}
+
+addLayersControls
+{
+    relativeSizes false;
+
+    layers
+    {
+        walls
+        {
+            nSurfaceLayers 16;
+        }
+    }
+
+    expansionRatio      1.20;
+    firstLayerThickness 1.8e-5;
+    minThickness        5e-6;
+    nGrow               0;
+    featureAngle        130;
+    slipFeatureAngle    30;
+    nRelaxIter          5;
+    nSmoothSurfaceNormals 3;
+    nSmoothNormals      3;
+    nSmoothThickness    10;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle  90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter          50;
+    nRelaxedIter        20;
+}
+
+meshQualityControls
+{
+    #include "meshQualityDict"
+}
+
+writeFlags
+(
+    scalarLevels
+    layerSets
+    layerFields
+);
+
+mergeTolerance 1e-6;

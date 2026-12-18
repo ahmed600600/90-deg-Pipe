@@ -1,0 +1,64 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+
+solver          incompressibleFluid;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         1500;
+deltaT          1;
+
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      0;
+
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+functions
+{
+    #includeFunc residuals(p, U, k, omega)
+    yPlus1
+    {
+        type            yPlus;
+        libs            ("libfieldFunctionObjects.so");
+        patches         (walls);
+        writeControl    writeTime;
+    }
+    singleGraph
+    {
+        type            sets;
+        libs            ("libsampling.so");
+        writeControl    writeTime;
+        interpolationScheme cellPoint;
+        setFormat       csv;
+        sets
+        {
+            profile55D
+            {
+                type    lineCell;
+                axis    y;
+                start   (2.75 0.0 0.0);
+                end     (2.75 0.025 0.0);
+            }
+            centerlineP
+            {
+                type    lineCell;
+                axis    x;
+                start   (0.5 0.0 0.0);
+                end     (2.9 0.0 0.0);
+            }
+        }
+        fields (p U k omega);
+    }
+}

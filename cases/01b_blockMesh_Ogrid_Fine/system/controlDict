@@ -1,0 +1,89 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+
+solver          incompressibleFluid;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         2200;
+deltaT          1;
+
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      1;
+
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+functions
+{
+    #includeFunc residuals(p, U, k, omega)
+
+    yPlus1
+    {
+        type            yPlus;
+        libs            ("libfieldFunctionObjects.so");
+        patches         (walls);
+        writeControl    timeStep;
+        writeInterval   50;
+        writeFields     false;
+    }
+
+    inletFlow
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        writeControl    timeStep;
+        writeInterval   25;
+        writeFields     false;
+        patch           inlet;
+        fields          (phi);
+        operation       sum;
+    }
+
+    outletFlow
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        writeControl    timeStep;
+        writeInterval   25;
+        writeFields     false;
+        patch           outlet;
+        fields          (phi);
+        operation       sum;
+    }
+
+    inletP
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        writeControl    timeStep;
+        writeInterval   25;
+        writeFields     false;
+        patch           inlet;
+        fields          (p);
+        operation       areaAverage;
+    }
+
+    outletP
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        writeControl    timeStep;
+        writeInterval   25;
+        writeFields     false;
+        patch           outlet;
+        fields          (p);
+        operation       areaAverage;
+    }
+}

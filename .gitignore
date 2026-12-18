@@ -1,0 +1,26 @@
+# OpenFOAM parallel decompositions, time steps, meshes & logs
+cases/*/processor*/
+cases/*/[1-9]*/
+cases/*/constant/polyMesh/
+cases/*/constant/geometry/
+cases/*/constant/triSurface/
+cases/*/postProcessing/
+cases/*/log.*
+cases/*/0/phi
+cases/02_snappyHexMesh_layers/0/U
+cases/*/0/yPlus
+cases/*/0/cellLevel
+cases/*/0/pointLevel
+cases/*/0/nSurfaceLayers
+cases/*/0/thickness*
+
+# Large tessellated STLs (regenerated in ~1.2 s from scripts/build_cad_freecad.py)
+cad/*.stl
+
+# Python & environment artifacts
+__pycache__/
+*.pyc
+.venv/
+*.foam
+*.OpenFOAM
+.DS_Store

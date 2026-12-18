@@ -1,0 +1,29 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      singleGraphCheck;
+}
+type            sets;
+libs            ("libsampling.so");
+interpolationScheme cellPoint;
+setFormat       csv;
+sets
+{
+    inletProf
+    {
+        type    lineCell;
+        axis    y;
+        start   (0.15 0.0 0.0);
+        end     (0.15 0.025 0.0);
+    }
+    bend90Prof
+    {
+        type    lineCell;
+        axis    x;
+        start   (0.300 0.075 0.0);
+        end     (0.350 0.075 0.0);
+    }
+}
+fields (p U k omega nut);

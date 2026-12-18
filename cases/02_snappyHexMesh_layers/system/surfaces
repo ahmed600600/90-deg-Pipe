@@ -1,0 +1,95 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      surfaces;
+}
+type            surfaces;
+libs            ("libsampling.so");
+writeControl    writeTime;
+surfaceFormat   vtk;
+fields          (p U);
+interpolationScheme cellPoint;
+
+surfaces
+(
+    inletPatch
+    {
+        type        patch;
+        patches     (inlet);
+        triangulate false;
+    }
+    outletPatch
+    {
+        type        patch;
+        patches     (outlet);
+        triangulate false;
+    }
+    bendStart
+    {
+        type        cuttingPlane;
+        planeType   pointAndNormal;
+        pointAndNormalDict
+        {
+            point   (0.25 0 0);
+            normal  (1 0 0);
+        }
+        interpolate true;
+    }
+    theta45
+    {
+        type        cuttingPlane;
+        planeType   pointAndNormal;
+        pointAndNormalDict
+        {
+            point   (0.3030330086 0.0219669914 0);
+            normal  (0.7071067812 0.7071067812 0);
+        }
+        interpolate true;
+    }
+    theta90
+    {
+        type        cuttingPlane;
+        planeType   pointAndNormal;
+        pointAndNormalDict
+        {
+            point   (0.325 0.075 0);
+            normal  (0 1 0);
+        }
+        interpolate true;
+    }
+    out1D
+    {
+        type        cuttingPlane;
+        planeType   pointAndNormal;
+        pointAndNormalDict
+        {
+            point   (0.325 0.125 0);
+            normal  (0 1 0);
+        }
+        interpolate true;
+    }
+    out2D
+    {
+        type        cuttingPlane;
+        planeType   pointAndNormal;
+        pointAndNormalDict
+        {
+            point   (0.325 0.175 0);
+            normal  (0 1 0);
+        }
+        interpolate true;
+    }
+    midplane_z0
+    {
+        type        cuttingPlane;
+        planeType   pointAndNormal;
+        pointAndNormalDict
+        {
+            point   (0.25 0.075 0);
+            normal  (0 0 1);
+        }
+        interpolate true;
+    }
+);

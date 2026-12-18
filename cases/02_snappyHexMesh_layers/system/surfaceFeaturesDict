@@ -1,0 +1,18 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      surfaceFeaturesDict;
+}
+
+pipeBend
+{
+    surfaces
+    (
+        "pipeBend.stl"
+    );
+
+    includedAngle   150;
+    geometricTestOnly no;
+}

@@ -1,0 +1,74 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      blockMeshDict;
+}
+
+// 5-degree axisymmetric wedge for D=0.05 m (r=0.025 m), L=3.0 m (60D)
+// y_top = 0.025 * cos(2.5 deg) = 0.02497621655
+// z_w   = 0.025 * sin(2.5 deg) = 0.00109048556
+
+vertices
+(
+    (0.0 0.0          0.0)           // 0: inlet axis
+    (3.0 0.0          0.0)           // 1: outlet axis
+    (3.0 0.0249762165 0.0010904856)  // 2: outlet top front
+    (0.0 0.0249762165 0.0010904856)  // 3: inlet top front
+    (3.0 0.0249762165 -0.0010904856) // 4: outlet top back
+    (0.0 0.0249762165 -0.0010904856) // 5: inlet top back
+);
+
+blocks
+(
+    hex (0 1 4 5 0 1 2 3) (200 60 1) simpleGrading (1 0.008 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    inlet
+    {
+        type patch;
+        faces
+        (
+            (0 5 3 0)
+        );
+    }
+    outlet
+    {
+        type patch;
+        faces
+        (
+            (1 2 4 1)
+        );
+    }
+    walls
+    {
+        type wall;
+        faces
+        (
+            (3 2 4 5)
+        );
+    }
+    front
+    {
+        type wedge;
+        faces
+        (
+            (0 1 2 3)
+        );
+    }
+    back
+    {
+        type wedge;
+        faces
+        (
+            (0 5 4 1)
+        );
+    }
+);
