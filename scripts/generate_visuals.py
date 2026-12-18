@@ -289,8 +289,16 @@ def make_vv_and_scaling_plot():
         r_line = np.linspace(-0.99, 0.99, 120)
         uax_line = griddata((xr, xz), u[:, 1] / UB, (r_line, np.zeros_like(r_line)), method="linear")
         ax.plot(r_line, uax_line, label=lbl, color=col, ls=ls, lw=1.6)
+    star_csv = "/home/ahmed/90-deg-Pipe/starccm/results/theta90_centerline_starccm.csv"
+    if os.path.isfile(star_csv):
+        with open(star_csv) as fh:
+            rows_st = list(csv.DictReader(fh))
+        r_st = np.array([(float(r["X (m)"]) - 0.325) / R_PIPE for r in rows_st])
+        u_st = np.array([float(r["Velocity[j] (m/s)"]) / UB for r in rows_st])
+        idx_st = np.argsort(r_st)
+        ax.plot(r_st[idx_st], u_st[idx_st], label="STAR-CCM+ Polyhedral (1.47M)", color="#2ca02c", ls="-", lw=1.7)
     ax.axhline(0, color="0.5", lw=0.8)
-    ax.set_ylim(-0.48, 1.48)
+    ax.set_ylim(-0.48, 1.58)
     ax.set_xlabel(r"Normalized Radial Position $r_{\mathrm{bend}}/R$ (-1 Inner, +1 Outer)", fontsize=9.5, fontweight="bold")
     ax.set_ylabel(r"Normalized Axial Velocity $U_y / U_b$", fontsize=9.5, fontweight="bold")
     ax.set_title(r"(b) $\theta = 90^\circ$ Centerline Velocity V&V", fontsize=10.5, fontweight="bold")

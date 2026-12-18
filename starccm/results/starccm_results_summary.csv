@@ -1,0 +1,2 @@
+cell_count,iterations,solve_wall_sec,dP_static_Pa,dP_total_Pa,dP_err_Idelchik_pct,massFlow_in_kgs,massFlow_out_kgs,massBalance_err_pct,yPlus_max,yPlus_avg,Usec_theta45_Ub,Usec_theta90_Ub,Usec_out1D_Ub
+1472673,856,885.554,252.0558,257.5661,-4.343,-1.97011612e+00,1.97011647e+00,0.000018,0.7621,0.4902,0.57871,0.51259,0.50977

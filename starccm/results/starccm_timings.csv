@@ -1,0 +1,4 @@
+stage,wall_sec,cell_count
+step01_geometry_sec,0.449,-1
+step02_polyhedral_mesh_sec,105.237,1472673
+step04_solve_sec,885.554,1472673

@@ -44,11 +44,18 @@ cd C:\Users\Admin\Desktop\90-pipe-star
 
 ## Mapping Results into the 4-Row Comparison Table
 
-`Step04_MonitorsAndSolve.java` and `starccm_timings.csv` output the exact rows needed to add a STAR-CCM+ column alongside OpenFOAM 14:
+Recorded results from **Simcenter STAR-CCM+ 21.02.008-R8** (Polyhedral + 16 prism layers) are stored in [`results/`](results/):
 
-1. **CAD / Mesh Setup Time:** `step01_geometry_sec + step02_*_mesh_sec` from `starccm_timings.csv`
-2. **Cell Count:** `cell_count` from `starccm_results_summary.csv`
-3. **$\Delta P$ Error (%):** `dP_err_Idelchik_pct` (`(dP_total - 269.26) / 269.26 * 100`)
-4. **Wall-Clock Runtime:** `solve_wall_sec` from `starccm_results_summary.csv`
+| Metric | Value | Source |
+| :--- | :---: | :--- |
+| **1. CAD / Mesh Setup Time** | **106.87 s** (1.18 s CAD + 0.45 s import + 105.24 s mesh) | `results/starccm_timings.csv` |
+| **2. Cell Count** | **1,472,673** (Polyhedral + 16 prism layers) | `results/starccm_results_summary.csv` |
+| **3. $\Delta P$ Error (%)** | **-4.34%** ($\Delta P_t = 257.57\text{ Pa}$ vs Idelchik `269.26 Pa`; $\Delta P_s = 252.06\text{ Pa}$) | `results/starccm_results_summary.csv` |
+| **4. Wall-Clock Runtime** | **885.55 s (14.8 min)** (`856` iters, all residuals `< 1e-5`) | `results/starccm_results_summary.csv` |
+| **Wall $y^+$ (`avg / max`)** | `0.4902 / 0.7621` | `results/starccm_results_summary.csv` |
+| **Mass Balance Error** | `0.000018%` | `results/starccm_results_summary.csv` |
+| **Dean $U_{\text{sec,max}}/U_b$** | `0.5787` ($\theta=45^\circ$), `0.5126` ($\theta=90^\circ$), `0.5098` ($1D$) | `results/starccm_results_summary.csv` |
+
+Exported visuals in `results/`: `starccm_centerline_velocity.png`, `starccm_mesh_theta45.png`, `starccm_dean_theta90.png`, `starccm_dean_out1D.png`, `starccm_residuals.png`, and `theta90_centerline_starccm.csv`.
 
 > **Version Note:** Written for Simcenter STAR-CCM+ 2020–24xx Java API (`star.common`, `star.meshing`, `star.dualmesher`, `star.trimmer`, `star.prismmesher`, `star.kwturb`). If your STAR-CCM+ release uses a slightly different `importStlParts` overload or `PartsTargetSurfaceSize` method signature, record a 1-step dummy macro on STL import in your GUI and swap that single call in `Step01_Geometry.java`.
